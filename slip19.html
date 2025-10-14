@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download Progress Bar</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    #progress-container {
+      width: 60%;
+      height: 30px;
+      background-color: #ddd;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 20px;
+    }
+
+    #progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: #3498db;
+      border-radius: 10px;
+      transition: width 1s ease, background-color 0.5s ease;
+    }
+
+    button {
+      background-color: #2ecc71;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #27ae60;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Simulated File Download</h2>
+  <button onclick="startDownload()">Start Download</button>
+
+  <div id="progress-container">
+    <div id="progress-bar"></div>
+  </div>
+
+  <script>
+    function startDownload() {
+      let progress = 0;
+      let colorIndex = 0;
+      const colors = ["#3498db", "#e67e22", "#e74c3c", "#9b59b6"];
+      const progressBar = document.getElementById("progress-bar");
+
+      // Reset bar before starting
+      progressBar.style.width = "0%";
+      progressBar.style.backgroundColor = colors[0];
+
+      const interval = setInterval(() => {
+        progress += 10;
+        progressBar.style.width = progress + "%";
+
+        // Change color every 3 seconds
+        if (progress % 30 === 0) {
+          colorIndex = (colorIndex + 1) % colors.length;
+          progressBar.style.backgroundColor = colors[colorIndex];
+        }
+
+        if (progress >= 100) {
+          clearInterval(interval);
+          alert("Download Complete!");
+        }
+      }, 1000);
+    }
+  </script>
+
+</body>
+</html>

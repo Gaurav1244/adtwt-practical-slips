@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Text Effects</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #222;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .text-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #333;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        /* 3D Text using multiple text shadows */
+        .text-3d {
+            font-size: 50px;
+            font-weight: bold;
+            color: #f39c12;
+            letter-spacing: 2px;
+            line-height: 1.2;
+            text-transform: uppercase;
+            text-align: center;
+
+            /* 3D shadow effect */
+            text-shadow: 
+                1px 1px 0 #d35400,
+                2px 2px 0 #c0392b,
+                3px 3px 0 #8e44ad,
+                4px 4px 0 #2980b9,
+                5px 5px 0 #16a085;
+        }
+
+        /* Word wrap and overflow */
+        .text-wrap {
+            margin-top: 30px;
+            font-size: 20px;
+            color: #ecf0f1;
+            word-wrap: break-word; /* Break long words */
+            overflow: hidden; /* Hide overflow text */
+            text-overflow: ellipsis; /* Add ... for overflow */
+            width: 100%;
+            border: 1px solid #555;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: #444;
+        }
+
+        /* Additional text effects */
+        .text-effects {
+            margin-top: 20px;
+            font-size: 24px;
+            color: #1abc9c;
+            font-style: italic;
+            font-variant: small-caps;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 5px #000;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="text-container">
+        <!-- 3D Text -->
+        <div class="text-3d">3D Text Example</div>
+
+        <!-- Word wrap and overflow -->
+        <div class="text-wrap">
+            This is a long text that will automatically wrap to the next line if it exceeds the container width. Text overflow is also applied.
+        </div>
+
+        <!-- Additional text effects -->
+        <div class="text-effects">Stylish CSS Text Effects</div>
+    </div>
+
+</body>
+</html>

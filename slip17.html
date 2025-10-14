@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Box Model Example</title>
+  <style>
+    body {
+      background-color: #f0f0f0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+    }
+
+    .outer-box {
+      background-color: #ff9933;
+      width: 300px;
+      height: 300px;
+      border: 5px solid black;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .inner-box {
+      background-color: #ffff66;
+      width: 200px;
+      height: 120px;
+      border: 2px solid black;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .inner-box h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .inner-box p {
+      margin: 5px 0 0;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="outer-box">
+    <div class="inner-box">
+      <h3>M.Sc (Computer Sci)</h3>
+      <p>Academic Year<br>2023-24</p>
+    </div>
+  </div>
+</body>
+</html>

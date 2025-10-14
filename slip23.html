@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Tiles with Rotation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        /* Container for image tiles */
+        .tile-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            justify-items: center;
+        }
+
+        /* Tile styling */
+        .tile {
+            background-color: #fff;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .tile img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            transition: transform 0.5s ease; /* Smooth rotation */
+            border-radius: 10px;
+        }
+
+        .tile button {
+            margin: 5px;
+            padding: 8px 12px;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            background-color: #3498db;
+            transition: 0.3s;
+        }
+
+        .tile button:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Image Tiles with Rotation</h2>
+
+    <div class="tile-container">
+        <!-- Tile 1 -->
+        <div class="tile">
+            <img src="https://picsum.photos/200?random=1" alt="Image 1" id="img1">
+            <div>
+                <button onclick="rotateImage('img1', 'cw')">Rotate CW</button>
+                <button onclick="rotateImage('img1', 'ccw')">Rotate CCW</button>
+            </div>
+        </div>
+
+        <!-- Tile 2 -->
+        <div class="tile">
+            <img src="https://picsum.photos/200?random=2" alt="Image 2" id="img2">
+            <div>
+                <button onclick="rotateImage('img2', 'cw')">Rotate CW</button>
+                <button onclick="rotateImage('img2', 'ccw')">Rotate CCW</button>
+            </div>
+        </div>
+
+        <!-- Tile 3 -->
+        <div class="tile">
+            <img src="https://picsum.photos/200?random=3" alt="Image 3" id="img3">
+            <div>
+                <button onclick="rotateImage('img3', 'cw')">Rotate CW</button>
+                <button onclick="rotateImage('img3', 'ccw')">Rotate CCW</button>
+            </div>
+        </div>
+
+        <!-- Add more tiles as needed -->
+    </div>
+
+    <script>
+        // Object to store current rotation angles
+        const rotations = {};
+
+        function rotateImage(imgId, direction) {
+            if (!rotations[imgId]) rotations[imgId] = 0;
+
+            if (direction === 'cw') {
+                rotations[imgId] += 90; // Clockwise
+            } else if (direction === 'ccw') {
+                rotations[imgId] -= 90; // Anticlockwise
+            }
+
+            document.getElementById(imgId).style.transform = `rotate(${rotations[imgId]}deg)`;
+        }
+    </script>
+
+</body>
+</html>

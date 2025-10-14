@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Transition Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background-color: #f4f4f4;
+    }
+
+    h2 {
+      margin-bottom: 50px;
+    }
+
+    /* Button styling */
+    .transition-btn {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+
+      /* Transition properties */
+      transition-property: background-color, transform, box-shadow;
+      transition-duration: 0.5s; /* half a second */
+      transition-delay: 0.2s;    /* starts 0.2s after hover */
+    }
+
+    /* Hover effect */
+    .transition-btn:hover {
+      background-color: #28a745; /* changes color */
+      transform: scale(1.2);      /* grows bigger */
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3); /* adds shadow */
+    }
+  </style>
+</head>
+
+<body>
+  <h2>CSS Transition: Property, Duration, Delay Example</h2>
+  <button class="transition-btn">Hover Me!</button>
+</body>
+</html>
